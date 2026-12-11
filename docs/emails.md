@@ -46,7 +46,7 @@ If something must change, say exactly what, and whether the validated package ca
 >
 > <One ask, if any: another short run and what it would add, or a question.>
 >
-> p.s. We've published the results on our site, with credit to the ESA OPS-SAT Space Lab and TU Graz.
+> p.s. We plan to publish the results on our site on <date>, with credit to the ESA OPS-SAT Space Lab and TU Graz.
 >
 > Best regards,
 > <name>
@@ -56,4 +56,4 @@ If something must change, say exactly what, and whether the validated package ca
 - Checksums (they are in `README.txt` and `run-info.txt`).
 - CPU shares measured under emulation.
 - More than one ask.
-- Requests for ESA to review what you publish about your own experiment. Credit them, and send them the link.
+- Requests for ESA to approve your results. Tell them before you publish, as the handbook asks, credit them, and send the link.

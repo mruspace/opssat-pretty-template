@@ -6,7 +6,7 @@ Three places to test before orbit, and what each one can tell you.
 |---|---|---|---|
 | Alpine armhf container (`scripts/test-local.sh PACKAGE`) | You, any time | The package unpacks, `run` works under busybox as user `exp`, binaries run on 32-bit ARM with musl, the run finishes and leaves nothing behind, a second run in the same folder works | Speed, CPU share, anything specific to ESA's image |
 | ESA's environment image (`scripts/test-local.sh PACKAGE opssat-pretty-env`) | You, once registered | The same, in the exact root filesystem of the SEPP | Speed and CPU share: it runs under emulation |
-| TU Graz FlatSat | ESA and TU Graz, after you send | Everything on the flight processor, on the bench: real timing, real CPU share, real memory | The space environment |
+| TU Graz FlatSat | ESA and TU Graz, after you send | Everything on the flight processor, on the bench: real timing, real CPU share, real memory (ask the operations team for the figures you need) | The space environment |
 
 ## ESA's image
 
@@ -14,7 +14,7 @@ ESA's README suggests entering the root filesystem with `chroot` under `qemu-use
 
 ```sh
 docker import --platform linux/arm/v7 exp_env.tar.gz opssat-pretty-env
-scripts/test-local.sh dist/expNNNN-name.tar.gz opssat-pretty-env
+scripts/test-local.sh dist/expNNNN_v1.0.tar.gz opssat-pretty-env
 ```
 
 Do not publish ESA's image or README; they are ESA's.

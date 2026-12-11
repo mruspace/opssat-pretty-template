@@ -11,7 +11,7 @@
 # SEPP would not accept.
 #
 # Example, the package of this repository:
-#   scripts/package.sh -n exp0000-example template/run build/workload template/README.txt LICENSE
+#   scripts/package.sh -n exp0000_v1.0 template/run build/workload template/README.txt LICENSE
 set -eu
 
 # macOS tar stores extended attributes as extra "._NAME" entries, and the

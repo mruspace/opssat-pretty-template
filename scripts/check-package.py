@@ -12,7 +12,14 @@ the "._NAME" entries that macOS tar adds.
 The SEPP runs 32-bit ARM Linux with hard float, musl libc and busybox. A
 binary built for it must be static (no program interpreter) or link only
 what the image has; a script must use /bin/sh, not bash or python.
+
+The size limits and the name form are those of ESA's OPS-SAT PRETTY
+Experimenter Handbook (December 2026): up to 25 MB per run uploaded
+(compressed), up to 100 MB of storage in total (uncompressed, outputs
+included), and an archive named with the experiment ID and a version.
 """
+import os
+import re
 import stat
 import struct
 import sys
@@ -21,6 +28,10 @@ import tarfile
 EM_ARM = 40
 EF_ARM_ABI_FLOAT_HARD = 0x400
 PT_INTERP = 3
+MB = 1000 * 1000
+UPLOAD_LIMIT = 25 * MB    # compressed, per run
+STORAGE_LIMIT = 100 * MB  # uncompressed, in total, outputs included
+NAME_FORM = re.compile(r"^exp\d+_v\d+(\.\d+)*\.tar\.gz$")
 
 errors, warnings = [], []
 
@@ -83,6 +94,12 @@ def check_binary_file(path):
 
 
 def check_package(path):
+    base_name = os.path.basename(path)
+    if not NAME_FORM.match(base_name):
+        warn(f"{base_name}: name it with the experiment ID and a version, such as exp1234_v1.0.tar.gz")
+    size = os.path.getsize(path)
+    if size > UPLOAD_LIMIT:
+        err(f"{base_name}: {size:,} bytes; the upload limit is 25 MB per run (compressed)")
     try:
         t = tarfile.open(path, "r:gz")
     except (tarfile.TarError, OSError) as e:
@@ -124,7 +141,11 @@ def check_package(path):
             err("no 'run' at the top of the package; the runner executes ./run in $HOME")
         if not any(n.rsplit("/", 1)[-1].lower().startswith("readme") for n in names):
             warn("no README.txt; a short note for the operators saves questions")
-        print(f"  {len(members)} entries, {total:,} bytes unpacked")
+        if total > STORAGE_LIMIT:
+            err(f"{total:,} bytes unpacked; the storage limit is 100 MB in total, outputs included")
+        elif total > STORAGE_LIMIT // 2:
+            warn(f"{total:,} bytes unpacked; outputs share the 100 MB storage limit with the package")
+        print(f"  {len(members)} entries, {total:,} bytes unpacked, {size:,} bytes packed")
 
 
 def main():

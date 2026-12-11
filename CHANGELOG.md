@@ -2,6 +2,17 @@
 
 All notable changes to the OPS-SAT PRETTY experiment template. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.2.0 (2026-12-11)
+
+### Changed
+
+- Rules and guide brought in line with ESA's OPS-SAT PRETTY Experimenter Handbook (sent to experimenters on December 9, 2026): ESA's size, memory and access limits; the package named with the experiment ID and a version, and a new version for every change; files at the top of the archive; `run` exits 0 on success; what the operator note covers; how to send a package; telling the Space Lab before you publish; run metrics on request.
+- The example package is now `exp0000_v1.0.tar.gz`.
+
+### Added
+
+- `check-package.py`: an error above 25 MB packed or 100 MB unpacked, a warning above 50 MB unpacked, and a warning when the name lacks the experiment ID and a version. Three new tests.
+
 ## 0.1.0 (2026-10-29)
 
 ### Added

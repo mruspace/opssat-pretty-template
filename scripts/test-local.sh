@@ -15,7 +15,7 @@
 # environment as a root filesystem tarball; import it once and pass its name:
 #
 #   docker import --platform linux/arm/v7 exp_env.tar.gz opssat-pretty-env
-#   scripts/test-local.sh dist/exp0000-example.tar.gz opssat-pretty-env
+#   scripts/test-local.sh dist/exp0000_v1.0.tar.gz opssat-pretty-env
 #
 # Timing under emulation is not the SEPP's: see docs/testing.md. On a laptop,
 # keep it awake for long tests (macOS: caffeinate -i scripts/test-local.sh ...).
