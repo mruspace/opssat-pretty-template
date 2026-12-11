@@ -83,7 +83,7 @@ step_kill crash 60 30 ./my-experiment --resume "$OUT_DIR/state.dat"   # a planne
 
 `step` runs a command, sends its output to `toGround/stdout-NAME.txt`, stops it at its cap (SIGTERM, then SIGKILL after a grace) and records the exit code. `step_kill` adds a planned SIGKILL, for experiments that test what survives a crash. A step that would end the run after the budget is skipped and logged, never started. On SIGTERM from the runner, `run` passes it on, records it and exits.
 
-Edit the operator note too: [`template/README.txt`](../template/README.txt). Operators read it before they run your package. Say what runs, how long, what it touches, what comes out, and which lines in the logs are expected and not errors.
+Edit the operator note too: [`template/README.txt`](../template/README.txt). Operators read it before they run your package. Say what runs, how long, how much CPU and memory it uses, what it touches, what comes out, and which lines in the logs are expected and not errors.
 
 - [ ] `run` edited only in its experiment section.
 - [ ] `README.txt` filled in, with expected warnings named.
@@ -91,9 +91,9 @@ Edit the operator note too: [`template/README.txt`](../template/README.txt). Ope
 ## 6. Test on the ground
 
 ```sh
-scripts/test-local.sh dist/expNNNN-name.tar.gz                    # Alpine armhf stand-in
+scripts/test-local.sh dist/expNNNN_v1.0.tar.gz                    # Alpine armhf stand-in
 docker import --platform linux/arm/v7 exp_env.tar.gz opssat-pretty-env
-scripts/test-local.sh dist/expNNNN-name.tar.gz opssat-pretty-env  # ESA's own environment
+scripts/test-local.sh dist/expNNNN_v1.0.tar.gz opssat-pretty-env  # ESA's own environment
 ```
 
 The test unpacks the package as user `exp` into an empty home folder, runs it, then **runs it again in the same folder**, because the FlatSat and the satellite can reuse it. Both runs must exit 0, finish under five minutes and leave no process behind. Run your full-length package this way before you send it, and keep the machine awake for the whole test.
@@ -113,17 +113,20 @@ Write down what the run will produce: the counts and events your code decides, e
 ## 8. Package and check
 
 ```sh
-scripts/package.sh -n expNNNN-name template/run build/my-experiment template/README.txt LICENSE
+scripts/package.sh -n expNNNN_v1.0 template/run build/my-experiment template/README.txt LICENSE
 ```
 
 `package.sh` checks the archive at the end. Fix every error. Read every warning.
 
 - [ ] `check-package.py` passes on the exact file you will send.
 - [ ] You tested that exact file, not an earlier build.
+- [ ] A new version in the name if anything changed since the last file you sent.
 
 ## 9. Send
 
 Send the package to ESA as they asked, with their subject tag and the addresses they named. Make the email an operator's note: what the package is, what it does, how long it runs, what it touches, what comes back, the expected warnings, and your prediction. Leave out what they do not need (checksums are in `README.txt`). [docs/emails.md](emails.md) has a template.
+
+ESA takes the package as an attachment or as a download link (for example OneDrive or Google Drive); WeTransfer is blocked on ESA's network. Gmail refused our archive as an attachment once it held programs, so we sent a link to the release file.
 
 - [ ] One email, with the package, the note and the prediction.
 
@@ -131,7 +134,7 @@ Send the package to ESA as they asked, with their subject tag and the addresses 
 
 ESA runs the package in their software environment, then TU Graz runs it on the FlatSat, the flight processor on the bench. Results come back as an archive (see [docs/results.md](results.md)). For our runs the results of both tests came back one to two days after ESA accepted the package.
 
-Check the FlatSat result against your prediction with `check-results.py`, then reply: the result matches, or what differs and why. **The FlatSat is your first real measurement of the SEPP**: timing, CPU share and memory are real here for the first time.
+Check the FlatSat result against your prediction with `check-results.py`, then reply: the result matches, or what differs and why. **The FlatSat is your first real measurement of the SEPP**: timing, CPU share and memory are real here for the first time. If you need CPU, memory or temperature figures from a run, ask: ESA's operations team can provide them.
 
 If something differs:
 
@@ -143,7 +146,7 @@ If something differs:
 
 ## 11. The run in orbit
 
-After your go-ahead, TU Graz runs the package on the satellite and ESA sends the results. Check them the same way, then reply: confirm the result in numbers, thank the team, and make one clear ask if you want another run. If you publish, say so in one line and credit ESA's OPS-SAT Space Lab and TU Graz.
+After your go-ahead, TU Graz runs the package on the satellite and ESA sends the results. Check them the same way, then reply: confirm the result in numbers, thank the team, and make one clear ask if you want another run. If you plan to publish and mention OPS-SAT (a blog, a post), tell the Space Lab first, as the handbook asks; ESA's communication team may repost it. Credit ESA's OPS-SAT Space Lab and TU Graz. The Space Lab can also confirm that your experiment ran successfully; judging the results stays with you.
 
 - [ ] Result checked and confirmed in numbers.
 - [ ] One ask, if any.

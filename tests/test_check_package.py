@@ -44,13 +44,16 @@ GOOD = [("run", RUN, 0o755, "exp"), ("app", elf(), 0o755, "exp"), ("README.txt",
 
 
 class CheckPackage(unittest.TestCase):
-    def check(self, entries):
-        with tempfile.NamedTemporaryFile(suffix=".tar.gz", delete=False) as f:
+    def check(self, entries, name="exp0000_v1.0.tar.gz"):
+        d = tempfile.mkdtemp()
+        path = os.path.join(d, name)
+        with open(path, "wb") as f:
             f.write(package(entries))
         try:
-            p = subprocess.run([sys.executable, "-I", CHECK, f.name], capture_output=True, text=True)
+            p = subprocess.run([sys.executable, "-I", CHECK, path], capture_output=True, text=True)
         finally:
-            os.unlink(f.name)
+            os.unlink(path)
+            os.rmdir(d)
         return p.returncode, p.stdout
 
     def assertError(self, entries, text):
@@ -61,6 +64,18 @@ class CheckPackage(unittest.TestCase):
     def test_good_package_passes(self):
         rc, out = self.check(GOOD)
         self.assertEqual(rc, 0, out)
+        self.assertIn("0 warning(s)", out)
+
+    def test_name_without_version_warns(self):
+        rc, out = self.check(GOOD, name="my-experiment.tar.gz")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("experiment ID and a version", out)
+
+    def test_over_upload_limit(self):
+        self.assertError(GOOD + [("data.bin", os.urandom(26 * 1000 * 1000), 0o644, "exp")], "upload limit")
+
+    def test_over_storage_limit(self):
+        self.assertError(GOOD + [("data.bin", bytes(101 * 1000 * 1000), 0o644, "exp")], "storage limit")
 
     def test_macos_metadata(self):
         self.assertError(GOOD + [("._run", b"x", 0o644, "exp")], "macOS metadata")

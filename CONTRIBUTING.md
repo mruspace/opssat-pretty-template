@@ -24,8 +24,8 @@ shellcheck -s sh template/run scripts/*.sh tests/harness.sh
 python3 -m unittest discover -s tests
 tests/harness.sh sh                        # and "busybox sh" if you have it
 scripts/build-example.sh
-scripts/package.sh -n exp0000-example template/run build/workload template/README.txt LICENSE
-scripts/test-local.sh dist/exp0000-example.tar.gz
+scripts/package.sh -n exp0000_v1.0 template/run build/workload template/README.txt LICENSE
+scripts/test-local.sh dist/exp0000_v1.0.tar.gz
 scripts/check-results.py prediction.example.toml test-results/*/run-1
 ```
 

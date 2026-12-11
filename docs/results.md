@@ -49,4 +49,4 @@ Use the SEPP's clock in `run-info.txt` as the record of when your run happened. 
 
 ## Reply
 
-Reply on the same thread: the result in numbers, matched or not, and why. If you want another run, ask for it here, once. If you publish, say so in one line and credit the ESA OPS-SAT Space Lab and TU Graz. [docs/emails.md](emails.md) has a template.
+Reply on the same thread: the result in numbers, matched or not, and why. If you want another run, ask for it here, once. If you plan to publish and mention OPS-SAT, tell the Space Lab first in one line, and credit the ESA OPS-SAT Space Lab and TU Graz. [docs/emails.md](emails.md) has a template.

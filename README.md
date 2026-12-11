@@ -32,8 +32,8 @@ You need Docker with ARM emulation (Docker Desktop has it) and Python 3.11 or ne
 ```sh
 git clone https://github.com/mruspace/opssat-pretty-template && cd opssat-pretty-template
 scripts/build-example.sh                       # static 32-bit ARM build of the example
-scripts/package.sh -n exp0000-example template/run build/workload template/README.txt LICENSE
-scripts/test-local.sh dist/exp0000-example.tar.gz
+scripts/package.sh -n exp0000_v1.0 template/run build/workload template/README.txt LICENSE
+scripts/test-local.sh dist/exp0000_v1.0.tar.gz
 scripts/check-results.py prediction.example.toml test-results/*/run-1
 ```
 
@@ -57,14 +57,15 @@ Each step waits for the one before it to pass, and results come back after each 
 
 ## The rules on one screen
 
-As we met them in October 2026 (ESA's experiment environment README v0.3, and our introduction meeting with ESA). Check them against what ESA sends you.
+From ESA's experiment environment README (v0.3), our introduction meeting with ESA (October 2026) and ESA's OPS-SAT PRETTY Experimenter Handbook (December 2026). Check them against what ESA sends you.
 
-- **One `tar.gz`**, all paths relative, every file owned by user and group `exp`.
-- **The runner executes `./run`** as user `exp`, in `$HOME`, which holds your files. `run` must be executable and must stay in the foreground until the experiment is done.
+- **One `tar.gz`**, named with your experiment ID and a version (`expNNNN_v1.0.tar.gz`), files at the top with no wrapping folder, every file owned by user and group `exp`. Every change, even a one-line fix, gets a new version.
+- **The runner executes `./run`** as user `exp`, in `$HOME`, which holds your files. `run` must be executable, must stay in the foreground until the experiment is done and must exit 0 when it succeeds.
 - **Everything changed under `$HOME` is sent down.** Write outputs to one folder, such as `toGround/`, and keep the rest clean.
 - **Five minutes or less** per run.
+- **Size limits:** up to 25 MB uploaded and 25 MB downloaded per run (compressed), up to 250 MB of memory per experiment and up to 100 MB of storage in total (uncompressed, outputs included).
 - **The target is Alpine Linux 3.21 on 32-bit ARM, hard float, musl libc**: the SEPP, an Altera Cyclone V SoC with two Cortex-A9 cores at 800 MHz and 1 GB of memory. Busybox only: no bash, no Python. Static binaries need nothing from the image.
-- **User space only.** Our experiment used no network, no device files and no privileged calls, and kept to 128 MB per process and the CPU share it registered. Agree your own limits with ESA.
+- **User space only.** No root, no installs outside your home folder, no access to the platform's equipment. Our experiment also used no network and no device files, and kept to 128 MB per process and the CPU share it registered. State your own limits in your operator note.
 
 More in [docs/rules.md](docs/rules.md).
 
